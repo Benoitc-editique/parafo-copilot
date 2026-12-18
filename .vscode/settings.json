@@ -1,1 +1,8 @@
-{}
+{
+  "github.copilot.chat.agentDebugLog.fileLogging.enabled": true,
+  "chat.tools.terminal.autoApprove": {
+    "/^npm test$/": true,
+    "/^npm run test:atelier[0-9]+$/": true,
+    "/\\b(rm|rmdir|del|erase|Remove-Item|rd|ri)\\b/i": false
+  }
+}

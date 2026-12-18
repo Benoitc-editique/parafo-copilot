@@ -31,6 +31,20 @@ export function traiterRequete({ methode, chemin }, registre) {
   //   400 { erreur: 'ID_INVALIDE' }        l'id ne respecte pas DOC- suivi de 8 caractères hexadécimaux minuscules
   //   404 { erreur: 'DOCUMENT_INCONNU' }   id valide mais absent du registre
   //   405 { erreur: 'METHODE_NON_AUTORISEE' } toute autre méthode que GET sur ce chemin
+  const correspondanceStatut = pathname.match(/^\/documents\/([^/]+)\/statut$/);
+  if (correspondanceStatut) {
+    if (methode !== 'GET') return json(405, { erreur: 'METHODE_NON_AUTORISEE' });
+
+    const id = correspondanceStatut[1];
+    if (!/^DOC-[0-9a-f]{8}$/.test(id)) {
+      return json(400, { erreur: 'ID_INVALIDE' });
+    }
+
+    const document = registre.find((element) => element.id === id);
+    if (!document) return json(404, { erreur: 'DOCUMENT_INCONNU' });
+
+    return json(200, { id: document.id, etat: document.etat, termine: estTermine(document) });
+  }
 
   return json(404, { erreur: 'RESSOURCE_INCONNUE' });
 }

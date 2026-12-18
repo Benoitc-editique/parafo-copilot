@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "parafo-qualite",
+  "version": "1.0.0",
+  "description": "Aide à vérifier la complétude et la cohérence des documents Parafo avant leur signature."
+}

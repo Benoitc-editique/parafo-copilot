@@ -14,6 +14,67 @@
 //     documents n'est pas un tableau → ErreurParafo 'REGISTRE_INVALIDE'
 //     separateur n'est pas un caractère unique → ErreurParafo 'SEPARATEUR_INVALIDE'
 
+import { ErreurParafo } from './erreurs.js';
+
+const COLONNES = ['id', 'titre', 'auteur', 'etat', 'creeLe'];
+const EN_TETE = 'id;titre;auteur;etat;creeLe';
+
+/**
+ * Neutralise une éventuelle injection de formule dans un tableur.
+ * @param {string} texte Texte du champ.
+ * @returns {string} Texte neutralisé.
+ */
+function neutraliserFormule(texte) {
+  return /^[=+\-@\t]/.test(texte) ? `'${texte}` : texte;
+}
+
+/**
+ * Échappe un champ selon les règles CSV.
+ * @param {unknown} valeur Valeur du champ.
+ * @param {string} separateur Séparateur CSV.
+ * @returns {string} Champ prêt à être écrit.
+ */
+function echapperChamp(valeur, separateur) {
+  if (valeur === undefined || valeur === null) {
+    return '';
+  }
+
+  let texte = String(valeur);
+  texte = neutraliserFormule(texte);
+
+  if (texte.includes(separateur) || texte.includes('"') || texte.includes('\r') || texte.includes('\n')) {
+    return `"${texte.replaceAll('"', '""')}"`;
+  }
+
+  return texte;
+}
+
+/**
+ * Exporte le registre des documents au format CSV.
+ * @param {unknown[]} documents Documents à exporter.
+ * @param {{ separateur?: string, bom?: boolean }} [options] Options d'export.
+ * @returns {string} Contenu CSV terminé par des fins de ligne CRLF.
+ * @throws {ErreurParafo} Si le registre ou le séparateur est invalide.
+ */
 export function exporterRegistreCsv(documents, options) {
-  throw new Error('À générer pendant l’Atelier 8 (ticket 1)');
+  if (!Array.isArray(documents)) {
+    throw new ErreurParafo('REGISTRE_INVALIDE', 'Le registre doit être fourni dans un tableau.');
+  }
+
+  const { separateur = ';', bom = true } = options ?? {};
+  if (typeof separateur !== 'string' || [...separateur].length !== 1) {
+    throw new ErreurParafo('SEPARATEUR_INVALIDE', 'Le séparateur CSV doit être un caractère unique.');
+  }
+
+  const enTete = separateur === ';'
+    ? EN_TETE
+    : COLONNES.join(separateur);
+  const lignes = [enTete];
+
+  for (const document of documents) {
+    const champs = COLONNES.map((colonne) => echapperChamp(document?.[colonne], separateur));
+    lignes.push(champs.join(separateur));
+  }
+
+  return `${bom === true ? '\uFEFF' : ''}${lignes.join('\r\n')}\r\n`;
 }

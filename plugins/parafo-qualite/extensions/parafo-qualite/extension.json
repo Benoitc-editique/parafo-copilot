@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "parafo-quality-checklist",
+      "displayName": "Contrôle qualité Parafo",
+      "description": "Vérifie les informations essentielles d'un document Parafo avant sa revue humaine.",
+      "actions": [
+        {
+          "name": "review_document",
+          "description": "Contrôle la complétude des métadonnées et l'habilitation du signataire désigné.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "documentType": { "type": "string" },
+              "recipient": { "type": "string" },
+              "signerEmail": { "type": "string" },
+              "signatureDate": { "type": "string" },
+              "documentFinal": { "type": "boolean" }
+            },
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ]
+}

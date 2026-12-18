@@ -1,0 +1,6 @@
+{
+  "name": "parafo-qualite",
+  "version": "1.0.0",
+  "description": "Aide à vérifier la complétude et la cohérence des documents Parafo avant leur signature.",
+  "extensions": "extensions/"
+}

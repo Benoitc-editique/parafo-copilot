@@ -1,0 +1,24 @@
+{
+  "servers": {
+    "annuaire-parafo": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/mcp/annuaire.mjs"]
+    },
+    "stitch": {
+      "type": "http",
+      "url": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "${input:stitch_api_key}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "stitch_api_key",
+      "description": "Google Stitch API Key",
+      "password": true
+    }
+  ]
+}
